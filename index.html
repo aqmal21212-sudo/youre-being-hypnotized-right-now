@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    h1 {
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        min-width: 120px;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        margin-right: 10px;
+    }
+
+    #noBtn {
+        background: white;
+        color: #ff4d6d;
+        position: absolute;
+        left: 50%;
+        top: 60%;
+        transform: translate(-50%, -50%);
+    }
+
+    .love {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    }
+
+    .love h1 {
+        color: white;
+        font-size: 2.5rem;
+        text-align: center;
+    }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 1.6rem; }
+        .love h1 { font-size: 2rem; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="intro">
+    <h1>Hi, want to know something? 😊</h1>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div class="love">
+                <h1>I LOVE YOUUU &lt;3333 ❤️❤️❤️</h1>
+            </div>
+        `;
+        setTimeout(() => {
+            window.location.href = "https://wa.me/60126247107";
+        }, 2000);
+    });
+});
+</script>
+
+</body>
+</html>
